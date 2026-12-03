@@ -21,3 +21,6 @@ Desktop.ini
 
 # Database connection information
 /src/main/resources/db.properties
+
+# Sample images with unverified copyright
+/sample-images/
