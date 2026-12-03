@@ -1,0 +1,179 @@
+/* 주문 완료 화면 전체 배경 및 중앙 정렬 */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #f4f6fa;
+	color: #202938;
+	font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+}
+
+.complete-container {
+	width: min(100% - 32px, 560px);
+	margin: 64px auto;
+}
+/* 영수증 형태의 카드 */
+.receipt-card {
+	background: #fff;
+	border: 1px solid #e7ebf0;
+	border-radius: 18px;
+	box-shadow: 0 12px 36px rgba(27, 48, 78, .07);
+	padding: 38px 36px;
+}
+/* 주문 완료 아이콘과 안내 문구 */
+.complete-icon {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	margin: 0 auto 16px;
+	border-radius: 50%;
+	background: #e9f7ef;
+	color: #198754;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+h1 {
+	margin: 0;
+	text-align: center;
+	font-size: 25px;
+}
+
+.complete-message {
+	margin: 10px 0 34px;
+	text-align: center;
+	color: #768092;
+}
+/* 영수증 제목 및 주문 기본 정보 */
+.receipt-header {
+	border-top: 1px dashed #cbd3de;
+	padding-top: 24px;
+}
+
+.receipt-header h2 {
+	margin: 0 0 18px;
+	font-size: 18px;
+}
+
+.receipt-meta {
+	display: grid;
+	gap: 10px;
+}
+
+.receipt-meta>div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 14px;
+}
+
+.receipt-meta>div>span:first-child {
+	flex-shrink: 0;
+	color: #778294;
+}
+
+.receipt-meta>div>span:last-child {
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+/* 메뉴와 옵션 목록 */
+.receipt-items {
+	margin-top: 24px;
+	padding: 18px 0;
+	border-top: 1px dashed #cbd3de;
+	border-bottom: 1px dashed #cbd3de;
+}
+
+.receipt-item {
+	margin-top: 16px;
+}
+
+.receipt-item:first-child {
+	margin-top: 0;
+}
+
+.item-main {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.item-name {
+	flex: 1;
+	min-width: 0;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.item-quantity {
+	color: #778294;
+	white-space: nowrap;
+}
+
+.item-price {
+	min-width: 90px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.receipt-option {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 7px 0 0 12px;
+	font-size: 13px;
+	color: #788293;
+}
+/* 최종 결제 금액 강조 */
+.receipt-total {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding-top: 25px;
+	font-weight: 700;
+}
+
+.receipt-total strong {
+	color: #2563eb;
+	font-size: 24px;
+	white-space: nowrap;
+}
+/* 메뉴 화면 복귀 버튼 */
+.back-to-menu {
+	display: block;
+	margin-top: 20px;
+	padding: 17px;
+	border-radius: 10px;
+	background: #2563eb;
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	text-decoration: none;
+	text-align: center;
+}
+
+.back-to-menu:hover {
+	background: #1d4ed8;
+}
+
+@media ( max-width : 480px) {
+	.complete-container {
+		margin: 24px auto;
+	}
+	.receipt-card {
+		padding: 28px 20px;
+	}
+	h1 {
+		font-size: 21px;
+	}
+	.item-main {
+		flex-wrap: wrap;
+	}
+	.item-price {
+		margin-left: auto;
+	}
+}

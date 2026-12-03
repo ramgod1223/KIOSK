@@ -1,0 +1,215 @@
+/* ========================================
+   KIOSK 장바구니 화면
+   - 기존 메뉴 화면의 파란색 포인트 컬러와 통일
+   - 학습용 한글 주석 포함
+   ======================================== */
+
+/* 모든 요소의 너비 계산에 padding과 border를 포함한다. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 화면 전체의 배경, 기본 글꼴 및 여백을 설정한다. */
+body {
+    margin: 0;
+    padding: 36px 20px 70px;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+/* 내용이 너무 넓게 퍼지지 않도록 가운데 정렬한다. */
+.cart-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* 제목과 부제목의 간격을 설정한다. */
+.cart-header { margin-bottom: 26px; }
+.cart-header h2 { margin: 0 0 8px; font-size: 30px; }
+.cart-header p { margin: 0; color: #6b7280; font-size: 15px; }
+
+/* 장바구니 목록을 세로로 쌓고 카드 사이에 간격을 둔다. */
+.cart-items { display: flex; flex-direction: column; gap: 16px; }
+
+/* 각 메뉴 정보를 흰색 카드 형태로 표현한다. */
+.menuInfo {
+    padding: 24px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 카드 상단: 메뉴명과 삭제 버튼을 양쪽에 배치한다. */
+.cart-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+.cart-item-name { margin: 0; font-size: 20px; font-weight: 700; }
+.cart-item-price { margin: 7px 0 0; color: #6b7280; font-size: 14px; }
+
+/* 선택한 옵션들을 구분하기 위한 연한 회색 영역이다. */
+.cart-options {
+    padding: 12px 14px;
+    background-color: #f9fafb;
+    border-radius: 9px;
+    margin-bottom: 16px;
+}
+.cart-option-row {
+    display: flex;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: 14px;
+    color: #4b5563;
+}
+.cart-option-empty { margin: 0; color: #9ca3af; font-size: 14px; }
+
+/* 카드 하단의 단가와 수량 조절 버튼을 정렬한다. */
+.cart-item-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.cart-unit-price { margin: 0; font-size: 15px; }
+.cart-unit-price strong { color: #2563eb; font-size: 19px; }
+
+/* 수량 조절 버튼 2개와 현재 수량을 가로로 배치한다. */
+.quantity-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+.quantity-control button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font-size: 20px;
+    cursor: pointer;
+}
+    
+    
+ /* ===== 장바구니 하단 결제 영역 ===== */
+
+.cart-summary {
+    margin-top: 24px;
+    padding: 28px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 총 결제 금액을 좌우로 배치 */
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 20px;
+}
+
+/* 총 결제 금액 강조 */
+.cart-total-price {
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* 하단 버튼 배치 */
+.cart-actions {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+/* form 요소가 공간을 차지하도록 설정 */
+.cart-actions form {
+    flex: 1;
+}
+
+/* 모든 하단 버튼의 공통 스타일 */
+.cart-clear-btn,
+.back-link,
+.cart-pay-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 장바구니 비우기 */
+.cart-clear-btn {
+    background-color: #fff;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+}
+
+/* 메뉴 목록으로 */
+.back-link {
+    flex: 1;
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+/* 결제하기 */
+.cart-pay-btn {
+    background-color: #2563eb;
+    color: white;
+    border: 1px solid #2563eb;
+}
+
+/* 마우스를 올렸을 때 */
+.cart-clear-btn:hover {
+    background-color: #fef2f2;
+}
+
+.back-link:hover {
+    background-color: #e5e7eb;
+}
+
+.cart-pay-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* 메뉴 삭제 버튼 */
+.cart-delete-btn {
+    padding: 8px 14px;
+    background-color: #fff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cart-delete-btn:hover {
+    background-color: #fef2f2;
+}
+
+/* 작은 화면에서는 버튼을 세로로 배치 */
+@media (max-width: 600px) {
+    .cart-actions {
+        flex-direction: column;
+    }
+
+    .cart-actions form,
+    .back-link {
+        width: 100%;
+    }
+}

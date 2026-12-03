@@ -1,0 +1,148 @@
+/* =============================================
+   KIOSK 메인 화면
+   - 기존 메뉴 화면과 파란색 계열 통일
+   - 키오스크 첫 화면에 어울리는 간결한 디자인
+   ============================================= */
+
+/* padding과 border를 요소 너비에 포함하여 크기 계산을 쉽게 한다. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 화면 전체 배경과 기본 글꼴 */
+body {
+    margin: 0;
+    min-height: 100vh; /* 브라우저 화면 높이 이상 확보 */
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    color: #1f2937;
+    background: linear-gradient(145deg, #eff6ff 0%, #f8fafc 55%, #eef2ff 100%);
+}
+
+/* 메인 내용을 화면 가운데 정렬 */
+.home-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* 세로 중앙 */
+    justify-content: center; /* 가로 중앙 */
+    padding: 32px 20px;
+}
+
+/* 메인 화면의 흰색 카드 */
+.home-card {
+    width: 100%;
+    max-width: 640px;
+    padding: 54px 50px 36px;
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgba(31, 41, 55, 0.10);
+}
+
+/* 상단 작은 안내 문구 */
+.home-eyebrow {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 8px 16px;
+    border-radius: 999px; /* 양끝이 둥근 캡슐 모양 */
+    background-color: #eff6ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* 메인 제목 */
+.home-title {
+    margin: 0;
+    font-size: 43px;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+}
+
+/* 제목의 강조 단어 */
+.home-title span { color: #2563eb; }
+
+/* 설명 문구 */
+.home-description {
+    margin: 18px 0 38px;
+    color: #6b7280;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* 고객용 버튼: 큰 크기로 주문 시작을 강조 */
+.home-order-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 70px;
+    padding: 16px 24px;
+    border-radius: 14px;
+    background-color: #2563eb;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.20);
+    transition: background-color .2s, transform .2s;
+}
+
+/* 마우스를 올리면 색과 위치가 살짝 변한다. */
+.home-order-link:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* 관리자 모드 버튼 */
+.admin-btn {
+    display: inline-flex;       /* 버튼처럼 표시 */
+    justify-content: center;    /* 글자 가로 중앙 정렬 */
+    align-items: center;        /* 글자 세로 중앙 정렬 */
+
+    padding: 12px 28px;
+    background-color: #f3f4f6;
+    color: #374151;
+
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;      /* 링크 밑줄 제거 */
+    cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+/* 마우스를 올렸을 때 */
+.admin-btn:hover {
+    background-color: #e5e7eb;
+}
+
+/* 관리자 버튼들을 가로로 배치 */
+.admin-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px; /* 버튼 사이 간격 */
+    margin-top: 14px;
+}
+
+/* 관리자 버튼 크기 통일 */
+.admin-actions .admin-btn {
+    min-width: 130px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* 작은 화면에서는 세로 배치 */
+@media (max-width: 480px) {
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .admin-actions .admin-btn {
+        width: 100%;
+    }
+}

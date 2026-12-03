@@ -1,0 +1,143 @@
+/* =============================================
+   KIOSK 관리자 - 메뉴 등록 화면
+   기존 등록 기능을 변경하지 않고 디자인만 적용
+   ============================================= */
+
+/* padding과 border를 요소 너비 계산에 포함 */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 페이지 배경과 기본 글꼴 */
+body {
+    margin: 0;
+    padding: 40px 20px 72px;
+    background: #f3f4f6;
+    color: #1f2937;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+}
+
+/* 입력 폼의 최대 너비를 제한하고 중앙 정렬 */
+.register-container { width: 100%; max-width: 760px; margin: 0 auto; }
+.register-header { margin-bottom: 24px; }
+.register-header h2 { margin: 0 0 8px; font-size: 30px; color: #111827; }
+.register-header p { margin: 0; color: #6b7280; font-size: 15px; line-height: 1.6; }
+
+/* 전체 입력 영역을 하나의 흰색 카드로 표현 */
+.register-form {
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+
+/* 항목 사이의 세로 간격 */
+.form-field { margin-bottom: 22px; }
+.form-label { display: block; margin-bottom: 9px; font-size: 15px; font-weight: 700; }
+.form-hint { display: block; margin-top: 7px; color: #6b7280; font-size: 12px; }
+
+/* 텍스트·숫자·파일·선택·설명 입력 공통 스타일 */
+.form-control {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+}
+.form-control[type="file"] { padding: 10px; }
+textarea.form-control { min-height: 112px; resize: vertical; line-height: 1.6; }
+
+/* 포커스가 된 입력창에 파란색 테두리 표시 */
+.form-control:focus, .option-price:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+/* 옵션 그룹 시작을 구분하는 경계선 */
+.option-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+.option-section-title { margin: 0 0 8px; font-size: 19px; }
+.option-section-desc { margin: 0 0 10px; color: #6b7280; font-size: 13px; }
+
+/* 각 옵션: 왼쪽 체크박스와 이름 / 오른쪽 추가금액 */
+.option-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 12px;
+    margin-bottom: 5px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+.option-check { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+.option-check input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: #2563eb; }
+.option-name { overflow-wrap: anywhere; font-size: 14px; }
+
+/* 옵션을 체크하기 전에는 금액 입력칸을 비활성화 */
+.option-price {
+    width: 155px;
+    min-width: 0;
+    padding: 5px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    text-align: right;
+}
+.option-price:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+/* 체크된 옵션 행에만 은은한 강조 표시 (최신 브라우저) */
+.option-row:has(input[type="checkbox"]:checked) { border-color: #93c5fd; background: #eff6ff; }
+
+/* 등록 버튼을 카드 아래에서 오른쪽 정렬 */
+.register-actions { display: flex; justify-content: flex-end; margin-top: 30px; }
+.register-submit {
+    min-width: 160px;
+    min-height: 48px;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.register-submit:hover { background: #1d4ed8; }
+
+.register-back {
+    display: inline-flex;       /* 링크를 버튼 형태로 표시 */
+    justify-content: center;    /* 글자 가로 중앙 정렬 */
+    align-items: center;        /* 글자 세로 중앙 정렬 */
+
+    padding: 12px 24px;         /* 버튼 내부 여백 */
+    border-radius: 8px;         /* 모서리 둥글게 */
+
+    background-color: #6b7280;  /* 회색 배경 */
+    color: white;               /* 글자색 흰색 */
+
+    font-size: 15px;            /* 글자 크기 */
+    font-weight: bold;          /* 글자 굵기 */
+    text-decoration: none;      /* 링크 밑줄 제거 */
+    cursor: pointer;            /* 마우스 커서 변경 */
+}
+
+/* 돌아가기 버튼에 마우스를 올렸을 때 */
+.register-back:hover {
+    background-color: #4b5563;  /* 조금 더 진한 회색 */
+}
+
+/* 좁은 화면에서는 옵션 금액 입력창을 아래로 배치 */
+@media (max-width: 600px) {
+    body { padding: 22px 12px 48px; }
+    .register-form { padding: 20px 16px; }
+    .option-row { align-items: stretch; flex-direction: column; gap: 10px; }
+    .option-price { width: 100%; text-align: left; }
+    .register-submit { width: 100%; }
+}
+
+

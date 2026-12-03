@@ -1,0 +1,23 @@
+# Maven build
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Java
+*.class
+
+# Log files
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Local environment
+.env
+
+# Database connection information
+/src/main/resources/db.properties

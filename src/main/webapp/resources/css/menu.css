@@ -1,0 +1,258 @@
+/* ===== 메뉴 목록: 3열 격자 ===== */
+.menu-grid {
+    display: grid; /* 자식 메뉴 카드를 격자(Grid)로 배치 */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 동일 너비의 열 3개. minmax(0, 1fr)는 긴 내용으로 열이 늘어나는 현상을 줄임 */
+    gap: 20px; /* 카드 사이의 가로·세로 간격 */
+
+    width: 100%; /* 부모 요소에서 사용 가능한 너비를 채움 */
+    max-width: 1100px; /* 화면이 넓어도 최대 너비는 1100px */
+    margin: 30px auto; /* 위·아래 30px, 좌·우 자동 여백으로 가운데 정렬 */
+}
+
+/* ===== 메뉴 카드 ===== */
+.menu-card {
+    display: flex;             /* 내부 요소를 Flexbox로 배치 */
+    flex-direction: column;    /* 이미지, 메뉴명, 가격, 설명, 버튼을 세로로 배치 */
+    min-width: 0;              /* 긴 내용 때문에 카드 너비가 늘어나는 현상 방지 */
+
+    height: auto;              /* 내용에 따라 카드 높이 자동 조절 */
+    box-sizing: border-box;    /* padding과 border를 요소 크기에 포함 */
+    padding: 20px;             /* 카드 내부 여백 */
+
+    background-color: white;   /* 카드 배경색 */
+    border: 1px solid #e5e7eb; /* 카드 테두리 */
+    border-radius: 12px;       /* 카드 모서리를 둥글게 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* 카드 그림자 */
+}
+.menu-card h3 {
+    margin: 15px 0 10px; /* 메뉴명 바깥 여백: 위 15px, 좌우 0, 아래 10px */
+}
+
+.menu-card p {
+    overflow-wrap: anywhere; /* 긴 단어나 공백 없는 문자열도 줄바꿈 가능하게 함 */
+}
+
+/* ===== 메뉴 카드 버튼 ===== */
+.menu-card button {
+    margin-top: auto;         /* 남은 세로 공간을 위쪽 여백으로 사용해 버튼을 아래로 배치 */
+    flex-shrink: 0;           /* 공간이 부족해도 버튼 크기가 줄어들지 않도록 설정 */
+
+    padding: 12px;            /* 버튼 내부 여백 */
+    border: none;             /* 기본 테두리 제거 */
+    border-radius: 8px;       /* 버튼 모서리를 둥글게 */
+
+    background-color: #2563eb; /* 버튼 배경색 */
+    color: white;             /* 버튼 글자색 */
+    cursor: pointer;          /* 마우스를 올리면 손가락 모양으로 변경 */
+}
+
+.menu-card button:hover {
+    background-color: #1d4ed8; /* 마우스를 올렸을 때 더 진한 파란색 */
+}
+
+.menu-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;  /*가로 4 세로 3*/
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+
+    background-color: #f5f5f5;
+    border-radius: 10px;
+}
+/* 메뉴 가격 */
+.menu-card .menu-price {
+    color: #2563eb;       /* 파란색 */
+    font-size: 22px;      /* 글자 크기 */
+    font-weight: 700;     /* 굵은 글씨 */
+}
+
+/* ===== 메뉴 설명 ===== */
+.menu-card .menu-info {
+    color: #4b5563;           /* 설명 글자색 */
+    font-size: 15px;          /* 글자 크기 */
+    font-weight: 400;         /* 일반 글자 굵기 */
+    line-height: 1.6;         /* 줄 간격을 글자 크기의 1.6배로 설정 */
+
+    white-space: pre-line;    /* DB에 저장된 줄바꿈을 화면에도 반영 */
+    overflow-wrap: anywhere;  /* 긴 문자열도 카드 너비에 맞춰 줄바꿈 */
+    overflow: visible;        /* 내용을 숨기거나 스크롤하지 않고 전부 표시 */
+}
+
+/* ===== 카테고리 탭 ===== */
+.category-tabs {
+    display: flex; /* 내부 요소를 가로 방향으로 배치 */
+    justify-content: center; /* 내부 요소들을 가로축 중앙에 배치 */
+    gap: 12px; /* 직접적인 Flex 자식 요소 사이 간격 */
+    margin: 30px auto; /* 위아래 30px, 좌우 자동 여백 */
+}
+
+.category-tabs a {
+    display: inline-block; /* 링크에 너비·높이·패딩을 적용하기 편하게 함 */
+    padding: 12px 24px; /* 위아래 12px, 좌우 24px */
+    background-color: #ffffff; /* 흰색 배경 */
+    border: 1px solid #e5e7eb; /* 연한 회색 테두리 */
+    border-radius: 10px; /* 모서리 둥글게 */
+    color: #333333; /* 글자색 */
+    text-decoration: none; /* 링크 밑줄 제거 */
+    font-weight: bold; /* 굵은 글씨 */
+    transition: 0.2s; /* 변경되는 스타일 속성을 0.2초 동안 부드럽게 전환 */
+}
+
+.category-tabs a:hover {
+    background-color: #2563eb; /* 마우스를 올리면 파란색 배경 */
+    color: white; /* 마우스를 올리면 흰 글씨 */
+    border-color: #2563eb; /* 테두리도 파란색으로 변경 */
+}
+
+.category-tabs a.active {
+    background-color: #2563eb; /* 선택된 카테고리는 파란색 유지 */
+    color: white; /* 선택된 카테고리 글자색 */
+    border-color: #2563eb; /* 선택된 카테고리 테두리색 */
+}
+
+/* ===== 페이지 번호 ===== */
+.pagination {
+    display: flex; /* 페이지 링크들을 가로로 배치 */
+    justify-content: center; /* 페이지 링크들을 가운데 정렬 */
+    gap: 10px; /* 링크 사이 간격 */
+    width: 100%; /* 부모의 사용 가능한 너비를 채움 */
+    margin: 30px auto; /* 위아래 30px, 좌우 자동 여백 */
+}
+
+.pagination a {
+    display: inline-block; /* 페이지 링크를 버튼처럼 꾸미기 위한 표시 방식 */
+    padding: 10px 16px; /* 위아래 10px, 좌우 16px */
+    background-color: white; /* 기본 배경색 */
+    border: 1px solid #ddd; /* 회색 테두리 */
+    border-radius: 8px; /* 모서리 둥글게 */
+    color: #333; /* 기본 글자색 */
+    text-decoration: none; /* 링크 밑줄 제거 */
+}
+
+.pagination a:hover {
+    background-color: #2563eb; /* 마우스를 올리면 파란색 */
+    color: white; /* 글자는 흰색 */
+}
+
+.pagination a.active {
+    background-color: #2563eb; /* 현재 페이지 번호를 파란색으로 강조 */
+    color: white; /* 현재 페이지 글자색 */
+    border-color: #2563eb; /* 현재 페이지 테두리색 */
+}
+
+/* ===== 장바구니로 이동하는 링크 ===== */
+.cart-button {
+    display: block; /* 링크를 블록 요소처럼 표시 */
+    width: fit-content; /* 내용과 패딩에 맞춰 너비를 정함 (가로 전체를 차지하지 않음) */
+    margin: 30px auto; /* 위아래 30px, 좌우 자동 여백으로 가운데 정렬 */
+    padding: 14px 35px; /* 위아래 14px, 좌우 35px */
+    background-color: #1f2937; /* 진한 회색 배경 */
+    color: white; /* 흰색 글자 */
+    border-radius: 10px; /* 모서리 둥글게 */
+    font-size: 16px; /* 글자 크기 */
+    font-weight: bold; /* 굵은 글씨 */
+    text-decoration: none; /* 링크 밑줄 제거 */
+    text-align: center; /* 링크 내부 글자 가운데 정렬 */
+    cursor: pointer; /* 마우스를 올리면 손가락 모양 */
+}
+
+.cart-button:hover {
+    background-color: #374151; /* 마우스를 올리면 배경색 변경 */
+}
+
+/* 관리자 메뉴 수정·삭제 버튼 가로 배치 */
+/* 관리자 수정·삭제 버튼 영역 */
+.admin-menu-actions {
+    display: flex;
+    justify-content: flex-end; /* 버튼을 오른쪽으로 정렬 */
+    gap: 10px;                 /* 버튼 사이 간격 */
+    margin-top: auto;          /* 카드 맨 아래로 이동 */
+}
+
+/* 수정 링크와 삭제 form의 너비 */
+.admin-menu-actions .admin-edit-btn,
+.admin-menu-actions form {
+    flex: 0 0 70px;            /* 각각 너비 70px로 고정 */
+    width: 70px;
+    min-width: 0;
+    margin: 0;
+}
+
+/* 수정·삭제 버튼 공통 디자인 */
+.admin-menu-actions .admin-edit-btn,
+.admin-menu-actions .delete-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 42px;
+    box-sizing: border-box;
+    padding: 8px;
+
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 수정 버튼 */
+.admin-menu-actions .admin-edit-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* 삭제 버튼 */
+.admin-menu-actions .delete-btn {
+    margin-top: 0;
+    background-color: #dc2626;
+    color: white;
+}
+
+/* 마우스 올렸을 때 */
+.admin-menu-actions .admin-edit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.admin-menu-actions .delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+/* 메뉴 등록 버튼을 오른쪽에 배치하는 영역 */
+.admin-register-area {
+    width: 100%;
+    max-width: 1100px; /* 메뉴 목록과 동일한 너비 */
+    margin: 15px auto;
+    display: flex;
+    justify-content: flex-end; /* 오른쪽 정렬 */
+}
+
+/* 메뉴 등록 버튼 디자인 */
+.admin-register-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 150px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    margin: 0;
+
+    background-color: #2563eb;
+    color: white;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-register-btn:hover {
+    background-color: #1d4ed8;
+}

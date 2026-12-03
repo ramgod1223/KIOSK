@@ -1,0 +1,105 @@
+/* 관리자 메뉴 선택 화면: 전체 배경 및 글꼴 */
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: #f3f4f6;
+	color: #1f2937;
+	font-family: Arial, 'Malgun Gothic', sans-serif;
+}
+/* 중앙에 콘텐츠를 모으고 최대 너비 제한 */
+.admin-hub {
+	max-width: 850px;
+	margin: 0 auto;
+	padding: 70px 24px;
+}
+
+.admin-hub h1 {
+	margin: 0 0 12px;
+	font-size: 34px;
+}
+
+.admin-hub .subtitle {
+	margin: 0 0 36px;
+	color: #6b7280;
+	line-height: 1.6;
+}
+/* 기능 카드 영역 */
+.admin-hub-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.admin-hub-card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-height: 210px;
+	padding: 28px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 16px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+	text-decoration: none;
+	color: inherit;
+	transition: transform .2s, box-shadow .2s;
+}
+
+.admin-hub-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, .09);
+}
+
+.admin-hub-card h2 {
+	margin: 0;
+	font-size: 23px;
+}
+
+.admin-hub-card p {
+	margin: 0;
+	color: #6b7280;
+	line-height: 1.6;
+}
+
+.admin-hub-card .go {
+	margin-top: auto;
+	color: #2563eb;
+	font-weight: 700;
+}
+
+.admin-hub-back {
+	display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 150px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    margin: 0;
+
+    background-color: #2563eb;
+    color: white;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-hub-back:hover {
+	color: #2563eb;
+}
+
+@media ( max-width : 620px) {
+	.admin-hub {
+		padding: 40px 16px;
+	}
+	.admin-hub-grid {
+		grid-template-columns: 1fr;
+	}
+}
